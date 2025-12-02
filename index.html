@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Batalla de Porteros · Carlos Perelló</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #161b30;
+      --accent: #ffcc00;
+      --accent-soft: rgba(255, 204, 0, 0.15);
+      --text: #f8f8ff;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --radius-xl: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: var(--text);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+    }
+
+    /* HEADER */
+    header.app-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at left, rgba(248, 113, 113, 0.16), transparent 45%),
+        radial-gradient(circle at right, rgba(248, 250, 252, 0.05), transparent 55%),
+        linear-gradient(135deg, #020617 0%, #111827 50%, #020617 100%);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow);
+    }
+
+    .header-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-logo-left,
+    .header-logo-right {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo-left img {
+      height: 52px;
+      width: 52px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .header-logo-right img {
+      height: 40px;
+      max-width: 170px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .title-block {
+      text-align: center;
+      min-width: 0;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .title-block h1 span.highlight {
+      color: var(--accent);
+    }
+
+    .title-block .subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .header-right span.tag {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .header-main-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .header-title-row {
+        order: 1;
+      }
+      .header-right {
+        order: 2;
+        text-align: left;
+      }
+      .header-logo-left img {
+        height: 44px;
+        width: 44px;
+      }
+      .header-logo-right img {
+        height: 34px;
+        max-width: 150px;
+      }
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: linear-gradient(135deg, #020617 0%, #111827 40%, #020617 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.08), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.12), transparent 55%);
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .card-header h2 {
+      margin: 0 0 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 15px;
+    }
+
+    .card-header small {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted);
+      background: rgba(15,23,42,0.85);
+    }
+
+    .chip span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.4);
+      background: rgba(15,23,42,1);
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #111827;
+      box-shadow: 0 10px 25px rgba(250, 204, 21, 0.3);
+      transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(250, 204, 21, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(250, 204, 21, 0.35);
+    }
+
+    button.secondary {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: none;
+    }
+
+    button.secondary:hover {
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 0.8fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .form-row, .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill span.index {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .pill span.group-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      background: rgba(127, 29, 29, 0.6);
+      color: #fecaca;
+    }
+
+    .pill button.remove {
+      background: transparent;
+      border-radius: 999px;
+      border: none;
+      color: #f97373;
+      padding: 0;
+      font-size: 13px;
+      box-shadow: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      text-align: center;
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: rgba(15,23,42,0.9);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    tr:nth-child(odd) td {
+      background: rgba(15, 23, 42, 0.15);
+    }
+
+    tr.highlight td {
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .group-row td {
+      text-align: left;
+      padding-left: 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(127, 29, 29, 0.9) !important;
+      color: #fee2e2;
+      border-bottom: 1px solid rgba(248, 250, 252, 0.15);
+    }
+
+    .table-container {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+      max-height: 360px;
+      overflow-y: auto;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 50%);
+      margin-top: 6px;
+    }
+
+    .badge-small {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .stat strong {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-main-row">
+      <div class="header-title-row">
+        <div class="header-logo-left">
+          <img src="logo_escuela.png" alt="Escuela de Porteros" />
+        </div>
+        <div class="title-block">
+          <h1>
+            Batalla de Porteros
+            <span class="highlight">Carlos Perelló</span>
+          </h1>
+          <div class="subtitle">
+            Liguilla por grupos: registra batallas y obtiene el ranking oficial de cada grupo.
+          </div>
+        </div>
+        <div class="header-logo-right">
+          <img src="logo_cpg.png" alt="CP Gloves" />
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="tag">Escuela de Porteros · CP Gloves</span><br />
+        <span>Hasta 4 grupos · Máx. 20 porteros por grupo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- COLUMNA IZQUIERDA -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>1. Porteros por grupo</h2>
+          <small>Asigna Grupo I · II · III · IV (máx 20 por grupo)</small>
+        </div>
+        <div class="chip">
+          <span class="dot"></span>
+          <span id="porteroCount">0 porteros</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="goalkeeperName">Nombre del portero</label>
+          <input id="goalkeeperName" type="text" placeholder="Ej: Gonzalo SGK" />
+        </div>
+        <div>
+          <label for="goalkeeperGroup">Grupo</label>
+          <select id="goalkeeperGroup">
+            <option value="">Selecciona grupo</option>
+            <option value="I">Grupo I</option>
+            <option value="II">Grupo II</option>
+            <option value="III">Grupo III</option>
+            <option value="IV">Grupo IV</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions" style="align-items:flex-end; justify-content:flex-start;">
+        <button type="button" id="addGoalkeeperBtn">
+          + Añadir portero
+        </button>
+      </div>
+
+      <div class="pill-list" id="goalkeeperList"></div>
+
+      <hr style="border:none; border-top:1px dashed rgba(148,163,184,0.4); margin: 14px 0 10px;" />
+
+      <div class="card-header">
+        <div>
+          <h2>2. Registrar batalla</h2>
+          <small>Resultados de la fase de grupos</small>
+        </div>
+        <span class="badge-small">Actualiza clasificación</span>
+      </div>
+
+      <div class="form-row-3">
+        <div>
+          <label for="matchGK_A">Portero A</label>
+          <select id="matchGK_A">
+            <option value="">Selecciona</option>
+          </select>
+        </div>
+        <div>
+          <label for="matchGK_B">Portero B</label>
+          <select id="matchGK_B">
+            <option value="">Selecciona</option>
+          </select>
+        </div>
+        <div>
+          <label for="goalsA">Marcador</label>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <input id="goalsA" type="number" min="0" placeholder="A" />
+            <span style="color:var(--muted); font-size:11px;">:</span>
+            <input id="goalsB" type="number" min="0" placeholder="B" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="secondary" id="resetMatchesBtn">
+          Reiniciar batallas
+        </button>
+        <button type="button" id="addMatchBtn">
+          Guardar batalla
+        </button>
+      </div>
+
+      <div class="table-container" id="matchesTableWrapper" style="margin-top:12px; display:none;">
+        <table>
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Portero A</th>
+            <th>Goles</th>
+            <th>Portero B</th>
+            <th>Ganador</th>
+          </tr>
+          </thead>
+          <tbody id="matchesTableBody"></tbody>
+        </table>
+      </div>
+
+      <p class="note">
+        Cada “batalla” es un enfrentamiento individual. En fase de grupos, el sistema sólo permite duelos entre
+        porteros del mismo grupo, para que la clasificación sea coherente.
+      </p>
+    </section>
+
+    <!-- COLUMNA DERECHA -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>3. Clasificación por grupo</h2>
+          <small>Ranking independiente para cada grupo</small>
+        </div>
+        <span class="badge-small">Criterios oficiales</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <strong>1º criterio</strong> Puntos (3 victoria, 1 empate, 0 derrota)
+        </div>
+        <div class="stat">
+          <strong>2º</strong> Cara a cara: quién ganó la batalla directa entre porteros empatados a puntos
+        </div>
+        <div class="stat">
+          <strong>3º</strong> Menos goles en contra (GC)
+        </div>
+        <div class="stat">
+          <strong>4º</strong> Diferencia de goles global (GF − GC)
+        </div>
+      </div>
+
+      <div class="table-container" style="margin-top:12px;">
+        <table>
+          <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Portero</th>
+            <th>Grupo</th>
+            <th>PJ</th>
+            <th>PG</th>
+            <th>PE</th>
+            <th>PP</th>
+            <th>GF</th>
+            <th>GC</th>
+            <th>DG</th>
+            <th>Pts</th>
+          </tr>
+          </thead>
+          <tbody id="standingsTableBody">
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">
+        Si dos porteros empatan a puntos, pasa por delante el que haya ganado la batalla directa entre ellos.
+        Si esa batalla fue empate (o no se jugó), se aplica: primero menos goles recibidos; después la diferencia de
+        goles global.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const maxPerGroup = 20;
+    const GROUP_CODES = ["I", "II", "III", "IV"];
+
+    let goalkeepers = []; // { id, name, group }
+    let matches = [];     // { id, aId, bId, goalsA, goalsB }
+
+    const goalkeeperNameInput = document.getElementById("goalkeeperName");
+    const goalkeeperGroupSelect = document.getElementById("goalkeeperGroup");
+    const goalkeeperList = document.getElementById("goalkeeperList");
+    const porteroCount = document.getElementById("porteroCount");
+
+    const matchGK_A = document.getElementById("matchGK_A");
+    const matchGK_B = document.getElementById("matchGK_B");
+    const goalsAInput = document.getElementById("goalsA");
+    const goalsBInput = document.getElementById("goalsB");
+
+    const matchesTableWrapper = document.getElementById("matchesTableWrapper");
+    const matchesTableBody = document.getElementById("matchesTableBody");
+    const standingsTableBody = document.getElementById("standingsTableBody");
+
+    function groupLabel(code) {
+      return code ? "Grupo " + code : "Sin grupo";
+    }
+
+    function updatePorteroCount() {
+      const total = goalkeepers.length;
+      porteroCount.textContent = `${total} portero${total !== 1 ? "s" : ""}`;
+    }
+
+    function countInGroup(code) {
+      return goalkeepers.filter(gk => gk.group === code).length;
+    }
+
+    function renderGoalkeeperSelects() {
+      const selects = [matchGK_A, matchGK_B];
+      selects.forEach(sel => {
+        const current = sel.value;
+        sel.innerHTML = '<option value="">Selecciona</option>';
+        goalkeepers.forEach(gk => {
+          const opt = document.createElement("option");
+          opt.value = gk.id;
+          opt.textContent = `${gk.name} (${groupLabel(gk.group)})`;
+          sel.appendChild(opt);
+        });
+        if (current && goalkeepers.some(gk => String(gk.id) === String(current))) {
+          sel.value = current;
+        }
+      });
+    }
+
+    function renderGoalkeeperPills() {
+      goalkeeperList.innerHTML = "";
+      goalkeepers.forEach((gk, idx) => {
+        const pill = document.createElement("div");
+        pill.className = "pill";
+        pill.innerHTML = `
+          <span class="index">#${idx + 1}</span>
+          <span>${gk.name}</span>
+          <span class="group-tag">${groupLabel(gk.group)}</span>
+          <button type="button" class="remove" title="Eliminar" data-id="${gk.id}">×</button>
+        `;
+        goalkeeperList.appendChild(pill);
+      });
+
+      goalkeeperList.querySelectorAll("button.remove").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.getAttribute("data-id"), 10);
+          removeGoalkeeper(id);
+        });
+      });
+
+      updatePorteroCount();
+      renderGoalkeeperSelects();
+      recomputeAndRender();
+    }
+
+    function addGoalkeeper(name) {
+      const trimmed = name.trim();
+      const group = goalkeeperGroupSelect.value;
+
+      if (!trimmed) {
+        alert("Escribe el nombre del portero.");
+        return;
+      }
+      if (!group) {
+        alert("Selecciona un grupo (I, II, III o IV).");
+        return;
+      }
+
+      const inGroup = countInGroup(group);
+      if (inGroup >= maxPerGroup) {
+        alert(`El ${groupLabel(group)} ya tiene el máximo de ${maxPerGroup} porteros.`);
+        return;
+      }
+
+      const existsSameNameSameGroup = goalkeepers.some(
+        gk => gk.name.toLowerCase() === trimmed.toLowerCase() && gk.group === group
+      );
+      if (existsSameNameSameGroup) {
+        alert("Ese nombre ya está en este grupo.");
+        return;
+      }
+
+      const id = Date.now() + Math.floor(Math.random() * 9999);
+      goalkeepers.push({ id, name: trimmed, group });
+      goalkeeperNameInput.value = "";
+      goalkeeperGroupSelect.value = "";
+      renderGoalkeeperPills();
+    }
+
+    function removeGoalkeeper(id) {
+      goalkeepers = goalkeepers.filter(gk => gk.id !== id);
+      matches = matches.filter(m => m.aId !== id && m.bId !== id);
+      renderGoalkeeperPills();
+      renderMatchesTable();
+    }
+
+    function addMatch() {
+      const aId = parseInt(matchGK_A.value, 10);
+      const bId = parseInt(matchGK_B.value, 10);
+      const gA = goalsAInput.value === "" ? null : parseInt(goalsAInput.value, 10);
+      const gB = goalsBInput.value === "" ? null : parseInt(goalsBInput.value, 10);
+
+      if (!aId || !bId) {
+        alert("Selecciona ambos porteros.");
+        return;
+      }
+
+      const gkA = goalkeepers.find(g => g.id === aId);
+      const gkB = goalkeepers.find(g => g.id === bId);
+
+      if (!gkA || !gkB) {
+        alert("Portero no válido.");
+        return;
+      }
+
+      // Bloquear batallas entre grupos distintos en fase de grupos
+      if (gkA.group !== gkB.group) {
+        alert("En la fase de grupos, los porteros deben pertenecer al mismo grupo.");
+        return;
+      }
+
+      if (aId === bId) {
+        alert("Un portero no puede jugar contra sí mismo.");
+        return;
+      }
+      if (gA == null || isNaN(gA) || gB == null || isNaN(gB) || gA < 0 || gB < 0) {
+        alert("Introduce goles válidos para ambos porteros (0 o más).");
+        return;
+      }
+
+      const id = Date.now() + Math.floor(Math.random() * 9999);
+      matches.push({ id, aId, bId, goalsA: gA, goalsB: gB });
+
+      goalsAInput.value = "";
+      goalsBInput.value = "";
+      renderMatchesTable();
+      recomputeAndRender();
+    }
+
+    function resetMatches() {
+      if (!matches.length) return;
+      if (!confirm("¿Seguro que quieres borrar todas las batallas registradas?")) return;
+      matches = [];
+      renderMatchesTable();
+      recomputeAndRender();
+    }
+
+    function renderMatchesTable() {
+      if (!matches.length) {
+        matchesTableWrapper.style.display = "none";
+        matchesTableBody.innerHTML = "";
+        return;
+      }
+      matchesTableWrapper.style.display = "block";
+      matchesTableBody.innerHTML = "";
+      matches.forEach((m, idx) => {
+        const row = document.createElement("tr");
+        const gkA = goalkeepers.find(g => g.id === m.aId);
+        const gkB = goalkeepers.find(g => g.id === m.bId);
+        const nameA = gkA ? `${gkA.name} (${groupLabel(gkA.group)})` : "—";
+        const nameB = gkB ? `${gkB.name} (${groupLabel(gkB.group)})` : "—";
+        let winnerText = "Empate";
+        if (m.goalsA > m.goalsB) winnerText = nameA;
+        else if (m.goalsB > m.goalsA) winnerText = nameB;
+
+        row.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${nameA}</td>
+          <td>${m.goalsA} : ${m.goalsB}</td>
+          <td>${nameB}</td>
+          <td>${winnerText}</td>
+        `;
+        matchesTableBody.appendChild(row);
+      });
+    }
+
+    // Cara a cara: diferencia de goles a favor de A contra B
+    function headToHeadDiff(idA, idB) {
+      let diff = 0;
+      let played = false;
+      matches.forEach(m => {
+        if (
+          (m.aId === idA && m.bId === idB) ||
+          (m.aId === idB && m.bId === idA)
+        ) {
+          played = true;
+          if (m.aId === idA) {
+            diff += (m.goalsA - m.goalsB);
+          } else {
+            diff += (m.goalsB - m.goalsA);
+          }
+        }
+      });
+      if (!played) return 0;
+      return diff; // >0: A mejor; <0: B mejor; 0: empate entre ellos
+    }
+
+    function computeStandingsByGroup() {
+      const statsMap = new Map();
+      goalkeepers.forEach(gk => {
+        statsMap.set(gk.id, {
+          id: gk.id,
+          name: gk.name,
+          group: gk.group,
+          pj: 0,
+          pg: 0,
+          pe: 0,
+          pp: 0,
+          gf: 0,
+          gc: 0,
+          dg: 0,
+          points: 0
+        });
+      });
+
+      matches.forEach(m => {
+        const sA = statsMap.get(m.aId);
+        const sB = statsMap.get(m.bId);
+        if (!sA || !sB) return;
+
+        sA.pj++;
+        sB.pj++;
+
+        sA.gf += m.goalsA;
+        sA.gc += m.goalsB;
+        sB.gf += m.goalsB;
+        sB.gc += m.goalsA;
+
+        if (m.goalsA > m.goalsB) {
+          sA.pg++; sB.pp++;
+        } else if (m.goalsB > m.goalsA) {
+          sB.pg++; sA.pp++;
+        } else {
+          sA.pe++; sB.pe++;
+        }
+      });
+
+      statsMap.forEach(s => {
+        s.dg = s.gf - s.gc;
+        s.points = s.pg * 3 + s.pe;
+      });
+
+      const byGroup = {};
+      GROUP_CODES.forEach(code => {
+        const list = Array.from(statsMap.values()).filter(s => s.group === code);
+
+        list.sort((a, b) => {
+          // 1º PUNTOS
+          if (b.points !== a.points) return b.points - a.points;
+
+          // 2º CARA A CARA: quién quedó mejor en el enfrentamiento directo
+          const h2hDiff = headToHeadDiff(a.id, b.id);
+          if (h2hDiff !== 0) {
+            // si A tiene diferencia positiva vs B, A va delante
+            return h2hDiff > 0 ? -1 : 1;
+          }
+
+          // 3º MENOS GOLES EN CONTRA
+          if (a.gc !== b.gc) return a.gc - b.gc;
+
+          // 4º DIFERENCIA DE GOLES GLOBAL
+          if (b.dg !== a.dg) return b.dg - a.dg;
+
+          return a.name.localeCompare(b.name, "es");
+        });
+
+        list.forEach((s, idx) => {
+          s.rank = idx + 1;
+        });
+
+        byGroup[code] = list;
+      });
+
+      return byGroup;
+    }
+
+    function renderStandings() {
+      const byGroup = computeStandingsByGroup();
+      standingsTableBody.innerHTML = "";
+
+      let anyRow = false;
+
+      GROUP_CODES.forEach(code => {
+        const list = byGroup[code] || [];
+        if (!list.length) return;
+
+        anyRow = true;
+
+        const gRow = document.createElement("tr");
+        gRow.className = "group-row";
+        gRow.innerHTML = `<td colspan="11">${groupLabel(code)}</td>`;
+        standingsTableBody.appendChild(gRow);
+
+        list.forEach(s => {
+          const row = document.createElement("tr");
+          if (s.rank === 1) row.classList.add("highlight");
+          row.innerHTML = `
+            <td>${s.rank}</td>
+            <td style="text-align:left; padding-left:8px;">${s.name}</td>
+            <td>${groupLabel(s.group)}</td>
+            <td>${s.pj}</td>
+            <td>${s.pg}</td>
+            <td>${s.pe}</td>
+            <td>${s.pp}</td>
+            <td>${s.gf}</td>
+            <td>${s.gc}</td>
+            <td>${s.dg}</td>
+            <td>${s.points}</td>
+          `;
+          standingsTableBody.appendChild(row);
+        });
+      });
+
+      if (!anyRow) {
+        const emptyRow = document.createElement("tr");
+        emptyRow.innerHTML = `
+          <td colspan="11" style="padding:14px; color:var(--muted);">
+            Añade porteros (con grupo) y registra batallas para ver la clasificación por grupos.
+          </td>
+        `;
+        standingsTableBody.appendChild(emptyRow);
+      }
+    }
+
+    function recomputeAndRender() {
+      renderStandings();
+    }
+
+    document.getElementById("addGoalkeeperBtn").addEventListener("click", () => {
+      addGoalkeeper(goalkeeperNameInput.value);
+    });
+
+    goalkeeperNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addGoalkeeper(goalkeeperNameInput.value);
+      }
+    });
+
+    document.getElementById("addMatchBtn").addEventListener("click", () => {
+      addMatch();
+    });
+
+    document.getElementById("resetMatchesBtn").addEventListener("click", () => {
+      resetMatches();
+    });
+
+    updatePorteroCount();
+    renderStandings();
+  </script>
+</body>
+</html>
